@@ -1,0 +1,51 @@
+name: Publish PWA Release with Manual PDF
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag (e.g. v1.0.1)'
+        required: false
+        default: 'v1.0.1'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Determine Tag
+        id: vars
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.version }}"
+          else
+            TAG="${GITHUB_REF#refs/tags/}"
+          fi
+          echo "TAG=$TAG" >> $GITHUB_OUTPUT
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.vars.outputs.TAG }}
+          name: AION EV Cockpit (PWA) ${{ steps.vars.outputs.TAG }}
+          body: |
+            ### 🌐 AION EV Cockpit - PWA Edition (${{ steps.vars.outputs.TAG }})
+
+            แอปพลิเคชันหน้าปัดสำหรับผู้ใช้ **iPhone (iOS)**, **iPad**, และ **PC/Mac**
+
+            #### 📥 เอกสารคู่มือการติดตั้ง:
+            • ดาวน์โหลดคู่มือการติดตั้งแบบละเอียดพร้อมภาพประกอบ: `AION_Cockpit_PWA_Manual.pdf` ด้านล่าง
+            • หรือคลิกปุ่ม **Deploy to Render** ใน [README](https://github.com/VRmagician/aion-cockpit-pwa-releases) เพื่อเปิดใช้งานเซิร์ฟเวอร์ส่วนตัวฟรีได้ทันที
+          files: |
+            docs/AION_Cockpit_PWA_Manual.pdf
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
