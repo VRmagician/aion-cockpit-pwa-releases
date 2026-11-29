@@ -40,11 +40,20 @@ jobs:
           body: |
             ### 🌐 AION EV Cockpit - PWA Edition (${{ steps.vars.outputs.TAG }})
 
-            แอปพลิเคชันหน้าปัดสำหรับผู้ใช้ **iPhone (iOS)**, **iPad**, และ **PC/Mac**
+            ระบบควบคุมและตรวจสอบสถานะรถยนต์ไฟฟ้า AION สำหรับผู้ใช้งาน **iPhone (iOS)**, **iPad**, และ **คอมพิวเตอร์ (PC / Mac)**
 
-            #### 📥 เอกสารคู่มือการติดตั้ง:
-            • ดาวน์โหลดคู่มือการติดตั้งแบบละเอียดพร้อมภาพประกอบ: `AION_Cockpit_PWA_Manual.pdf` ด้านล่าง
-            • หรือคลิกปุ่ม **Deploy to Render** ใน [README](https://github.com/VRmagician/aion-cockpit-pwa-releases) เพื่อเปิดใช้งานเซิร์ฟเวอร์ส่วนตัวฟรีได้ทันที
+            ---
+
+            ### 🚀 ติดตั้งใช้งานบน Cloud ส่วนตัวฟรี 24 ชม. (1-Click Deploy):
+            กดที่ปุ่มด้านล่างเพื่อเริ่มเปิดใช้งานเซิร์ฟเวอร์ส่วนตัวของคุณบน Render ได้ทันที:
+
+            [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/VRmagician/aion-cockpit-pwa-releases)
+
+            ---
+
+            ### 📖 คู่มือการติดตั้งพร้อมภาพประกอบทีละขั้นตอน:
+            • **สำหรับผู้ใช้ใหม่:** ดาวน์โหลดไฟล์คู่มือ PDF ได้ที่ด้านล่างในส่วน **Assets**: 👉 `AION_Cockpit_PWA_Manual.pdf`
+            • หรือดูรายละเอียดและคำแนะนำเพิ่มเติมได้ที่: [หน้าหลัก AION Cockpit PWA](https://github.com/VRmagician/aion-cockpit-pwa-releases)
           files: |
             docs/AION_Cockpit_PWA_Manual.pdf
         env:
