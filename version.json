@@ -1,6 +1,6 @@
 {
-  "version": "v1.0.2",
+  "version": "v1.0.3",
   "name": "AION EV Cockpit PWA",
-  "published_at": "2026-11-29",
-  "changelog": "• เพิ่มตัวเลือกรอบการซิงค์ข้อมูล (30s, 60s, 90s, 120s และ Manual กดเอง)\n• เพิ่มฟังก์ชันป้องกันหน้าจอดับ (Keep Screen Awake) เปิดจอค้างไว้ขณะขับขี่หรือชาร์จไฟ"
+  "published_at": "2026-12-02",
+  "changelog": "• ปรับโหมด Standalone เต็มจอสำหรับ Android และ iOS (ซ่อนแถบ URL แต่ยังแสดง Status Bar และ Recent Apps)\n• ปรับระยะ Safe Area รองรับรอยบาก / Dynamic Island และเพิ่มปุ่มช่วยติดตั้งแอป (Install PWA)"
 }

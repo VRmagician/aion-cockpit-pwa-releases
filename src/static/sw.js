@@ -1,6 +1,5 @@
-const CACHE_NAME = 'aion-cockpit-pwa-v5';
+const CACHE_NAME = 'aion-cockpit-pwa-v6';
 const STATIC_ASSETS = [
-  '/manifest.json',
   '/static/icon-192.png',
   '/static/icon-512.png',
   '/static/apple-touch-icon.png',
@@ -36,8 +35,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // Never cache HTML root, index, API, or non-GET requests
-  if (url.pathname === '/' || url.pathname === '/index.html' || url.pathname.startsWith('/api/') || event.request.method !== 'GET') {
+  // Never cache HTML root, index, manifest, API, or non-GET requests
+  if (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/manifest.json' || url.pathname.startsWith('/api/') || event.request.method !== 'GET') {
     return;
   }
 
