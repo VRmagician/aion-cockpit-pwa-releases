@@ -1,6 +1,6 @@
 {
-  "version": "v1.0.3",
+  "version": "v1.0.4",
   "name": "AION EV Cockpit PWA",
   "published_at": "2026-12-02",
-  "changelog": "• ปรับโหมด Standalone เต็มจอสำหรับ Android และ iOS (ซ่อนแถบ URL แต่ยังแสดง Status Bar และ Recent Apps)\n• ปรับระยะ Safe Area รองรับรอยบาก / Dynamic Island และเพิ่มปุ่มช่วยติดตั้งแอป (Install PWA)"
+  "changelog": "• ปรับ UX/UI คาร์ดแรก: ย้าย ODO มาคู่กับอัตราสิ้นเปลืองเฉลี่ย kWh/100km\n• เพิ่มปุ่มสลับโหมดระยะทาง NEDC / WLTP (~-15%) / DYN (~Dynamic) พร้อมหมายเหตุในหน้า About\n• เพิ่มการแสดงสถานะกระจก 4 บาน (ระบุบานที่เปิด), ซันรูฟ และระบบแอร์ (A/C)"
 }
