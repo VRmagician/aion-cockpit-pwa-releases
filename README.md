@@ -1,6 +1,9 @@
-# 🍏 AION Cockpit - Progressive Web App (PWA)
+# 🍏 AION EV Cockpit — Progressive Web App (PWA)
 
-ระบบควบคุมและตรวจสอบสถานะรถยนต์ไฟฟ้า AION สำหรับผู้ใช้งาน **iPhone (iOS)**, **iPad**, **คอมพิวเตอร์ (PC / Mac)**
+👑 **พัฒนาโดย VRmagician 🇹🇭**  
+*(Based on ha-gac-connect by wattferry — MIT License)*
+
+ระบบควบคุมและตรวจสอบสถานะรถยนต์ไฟฟ้า **GAC AION** (รองรับ AION V, AION Y Plus, AION ES, AION UT ฯลฯ) สำหรับผู้ใช้งาน **iPhone (iOS)**, **iPad**, **Android** และ **คอมพิวเตอร์ (PC / Mac)**
 
 ---
 
@@ -42,3 +45,12 @@
 * **ระบบความปลอดภัย Owner Gatekeeper:** หน้า Dashboard ได้รับการปกป้องด้วยระบบยืนยันตัวตนเจ้าของรถ หากบุคคลอื่นได้รับลิงก์ URL จะไม่สามารถดูสถานะรถ ข้อมูลแบตเตอรี่ แรงดันลมยาง หรือส่งคำสั่งใดๆ ได้ เว้นแต่จะระบุเบอร์มือถือหรืออีเมลที่ลงทะเบียนไว้กับบัญชีรถได้ถูกต้อง
 * **ไม่มีเซิร์ฟเวอร์กลางเก็บข้อมูล:** ทุกคนมีเซิร์ฟเวอร์ส่วนตัวของตัวเอง ข้อมูลการล็อกอินและคำสั่งควบคุมรถจะสื่อสารตรงระหว่างอุปกรณ์ของคุณกับระบบ Cloud ของรถ AION เท่านั้น
 * **ไม่มีค่าใช้จ่าย:** สามารถใช้งานบนโควต้า Free Tier ของ Render ได้ฟรีตลอดการใช้งาน
+
+---
+
+<details>
+<summary>🔍 Keywords: AION Cockpit PWA, AION EV Cockpit iOS, GAC AION Thailand, VRmagician</summary>
+
+AION Cockpit, AION EV Cockpit, VRmagician, GAC AION Dashboard, AION V, AION Y Plus, AION ES, AION UT, แอปดูสถานะรถยนต์ไฟฟ้า AION, iPhone Safari PWA, Android APK, Render Cloud
+
+</details>
