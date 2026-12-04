@@ -32,28 +32,62 @@ jobs:
           fi
           echo "TAG=$TAG" >> $GITHUB_OUTPUT
 
+      - name: Build Release Notes from version.json
+        env:
+          TAG: ${{ steps.vars.outputs.TAG }}
+        run: |
+          python3 - << 'PYEOF'
+          import json, os
+          from pathlib import Path
+
+          tag = os.environ.get("TAG", "")
+          changelog = ""
+          vpath = Path("version.json")
+          if vpath.exists():
+              try:
+                  data = json.loads(vpath.read_text(encoding="utf-8"))
+                  changelog = str(data.get("changelog", "")).strip()
+              except Exception:
+                  pass
+
+          lines = [
+              f"### 🌐 Aion Cockpit PWA ({tag})",
+              "",
+          ]
+          if changelog:
+              lines.extend([
+                  "#### ✨ รายการอัปเดตในเวอร์ชันนี้:",
+                  changelog,
+                  "",
+                  "---",
+                  "",
+              ])
+
+          lines.extend([
+              "ระบบควบคุมและตรวจสอบสถานะรถยนต์ไฟฟ้า AION สำหรับผู้ใช้งาน **iPhone (iOS)**, **iPad**, และ **คอมพิวเตอร์ (PC / Mac)**",
+              "",
+              "---",
+              "",
+              "### 🚀 ติดตั้งใช้งานบน Cloud ส่วนตัวฟรี 24 ชม. (1-Click Deploy):",
+              "กดที่ปุ่มด้านล่างเพื่อเริ่มเปิดใช้งานเซิร์ฟเวอร์ส่วนตัวของคุณบน Render ได้ทันที:",
+              "",
+              "[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/VRmagician/aion-cockpit-pwa-releases)",
+              "",
+              "---",
+              "",
+              "### 📖 คู่มือการติดตั้งพร้อมภาพประกอบทีละขั้นตอน:",
+              "• **สำหรับผู้ใช้ใหม่:** ดาวน์โหลดไฟล์คู่มือ PDF ได้ที่ด้านล่างในส่วน **Assets**: 👉 `AION_Cockpit_PWA_Manual.pdf`",
+              "• หรือดูรายละเอียดและคำแนะนำเพิ่มเติมได้ที่: [หน้าหลัก Aion Cockpit PWA](https://github.com/VRmagician/aion-cockpit-pwa-releases)",
+          ])
+          Path("RELEASE_BODY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PYEOF
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.vars.outputs.TAG }}
-          name: AION EV Cockpit (PWA) ${{ steps.vars.outputs.TAG }}
-          body: |
-            ### 🌐 AION EV Cockpit - PWA Edition (${{ steps.vars.outputs.TAG }})
-
-            ระบบควบคุมและตรวจสอบสถานะรถยนต์ไฟฟ้า AION สำหรับผู้ใช้งาน **iPhone (iOS)**, **iPad**, และ **คอมพิวเตอร์ (PC / Mac)**
-
-            ---
-
-            ### 🚀 ติดตั้งใช้งานบน Cloud ส่วนตัวฟรี 24 ชม. (1-Click Deploy):
-            กดที่ปุ่มด้านล่างเพื่อเริ่มเปิดใช้งานเซิร์ฟเวอร์ส่วนตัวของคุณบน Render ได้ทันที:
-
-            [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/VRmagician/aion-cockpit-pwa-releases)
-
-            ---
-
-            ### 📖 คู่มือการติดตั้งพร้อมภาพประกอบทีละขั้นตอน:
-            • **สำหรับผู้ใช้ใหม่:** ดาวน์โหลดไฟล์คู่มือ PDF ได้ที่ด้านล่างในส่วน **Assets**: 👉 `AION_Cockpit_PWA_Manual.pdf`
-            • หรือดูรายละเอียดและคำแนะนำเพิ่มเติมได้ที่: [หน้าหลัก AION Cockpit PWA](https://github.com/VRmagician/aion-cockpit-pwa-releases)
+          name: Aion Cockpit PWA ${{ steps.vars.outputs.TAG }}
+          body_path: RELEASE_BODY.md
           files: |
             docs/AION_Cockpit_PWA_Manual.pdf
         env:
