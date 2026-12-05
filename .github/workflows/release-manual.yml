@@ -75,9 +75,24 @@ jobs:
               "",
               "---",
               "",
-              "### 📖 คู่มือการติดตั้งพร้อมภาพประกอบทีละขั้นตอน:",
-              "• **สำหรับผู้ใช้ใหม่:** ดาวน์โหลดไฟล์คู่มือ PDF ได้ที่ด้านล่างในส่วน **Assets**: 👉 `AION_Cockpit_PWA_Manual.pdf`",
-              "• หรือดูรายละเอียดและคำแนะนำเพิ่มเติมได้ที่: [หน้าหลัก Aion Cockpit PWA](https://github.com/VRmagician/aion-cockpit-pwa-releases)",
+              "### 📖 คู่มือการใช้งานและการอัปเดต:",
+              "• **สำหรับผู้ใช้ใหม่ (ติดตั้งครั้งแรก):** ดาวน์โหลดไฟล์ `AION_Cockpit_PWA_Manual.pdf` ในส่วน **Assets** ด้านล่าง",
+              "• **สำหรับผู้ที่ติดตั้งแล้ว (วิธีการอัปเดทบน Render):** ดาวน์โหลดไฟล์ `Aion_Cockpit_PWA_Update.pdf` ในส่วน **Assets** ด้านล่าง",
+              "• หรืออ่านรายละเอียดเพิ่มเติมได้ที่: [หน้าหลัก Aion Cockpit PWA](https://github.com/VRmagician/aion-cockpit-pwa-releases)",
+              "",
+              "<details>",
+              "<summary>🔄 กดเพื่ออ่านวิธีการอัปเดทบน Render แบบย่อ (สำหรับผู้ที่ไม่สะดวกดาวน์โหลด PDF)</summary>",
+              "",
+              "1. เปิดหน้าแอป **Aion Cockpit PWA** แล้วกดปุ่ม **Update (ดูวิธีอัปเดต)**",
+              "2. ในหน้าต่าง **เกี่ยวกับ** กดปุ่ม **ไปที่ Render Dashboard**",
+              "3. เมื่อเข้ามาหน้า **Overview** ของ Render ให้เลื่อนลงไปด้านล่าง",
+              "4. กดเลือก Service ชื่อ **`aion-cockpit`**",
+              "5. กดปุ่ม **`Manual Deploy`**",
+              "6. เลือก **`Deploy latest commit`**",
+              "7. รอจนสถานะจาก `Building ...` เปลี่ยนเป็นเครื่องหมายถูกสีเขียว",
+              "8. เมื่อขึ้น **`Deploy succeeded`** เป็นอันเสร็จสิ้นการอัปเดท (รีเฟรชหน้าแอปเพื่อใช้งานเวอร์ชันใหม่ได้ทันที)",
+              "",
+              "</details>",
           ])
           Path("RELEASE_BODY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
           PYEOF
@@ -90,5 +105,6 @@ jobs:
           body_path: RELEASE_BODY.md
           files: |
             docs/AION_Cockpit_PWA_Manual.pdf
+            docs/Aion_Cockpit_PWA_Update.pdf
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
