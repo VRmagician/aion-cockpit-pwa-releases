@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aion-cockpit-pwa-v14';
+const CACHE_NAME = 'aion-cockpit-pwa-v15';
 const STATIC_ASSETS = [
   '/static/icon-192.png',
   '/static/icon-512.png',
